@@ -10,6 +10,7 @@ MODELS = [
     User,
     Product,
     Order,
+    Cocktail,
 ]
 
 # データベースの初期化関数
