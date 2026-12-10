@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>新規カクテルの追加</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>新しいカクテルを追加</h1>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li>新規カクテルの登録</li>
+    </ul>
+    
+    <form action="{{ url_for('order.add') }}" method="post">
+        <!--名前-->
+        <label>カクテル名: 
+            <input type="text" name="name" required>
+        </label><br>
+        <!--ベースのお酒-->
+        <label>ベースのお酒: 
+            <input type="text" name="base_spirit" required>
+        </label><br>
+        <!--材料・分量-->
+         <label>材料：分量: 
+            <input type="text" name="ingredients" required>
+            <input type="text" name="quantity" required>
+        </label><br>
+        <!--作り方-->
+        <label>作り方: 
+            <input type="text" name="instruction" required>
+        </label><br>
+        <!--甘口or辛口-->
+        <label>甘口or辛口: 
+            <input type="radio" name="taste" value="甘口">
+            <input type="radio" name="taste" value="辛口">
+            <input type="radio" name="taste" value="不明">
+        </label><br>
+        <!--度数-->
+        <label>度数: 
+            <input type="number"step="0.1" name="alcohol_percentage" required>
+        </label><br>
+        <!--色系統-->
+        <label>色系統: 
+            <input type="radio" name="colar" value="赤系統">
+            <input type="radio" name="colar" value="黄色系統">
+            <input type="radio" name="colar" value="緑系統">
+            <input type="radio" name="colar" value="青系統">
+            <input type="radio" name="colar" value="紫系統">
+            <input type="radio" name="colar" value="無色">
+            <input type="radio" name="colar" value="その他">
+            <input type="radio" name="colar" value="不明">
+        </label><br>
+        <!--グラス-->
+        <label>グラス: 
+            <input type="text" name="glass" required>
+        </label><br>
+        <button type="submit">追加</button>
+    </form>
+</body>
+</html>
