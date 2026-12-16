@@ -39,3 +39,11 @@ def edit(user_id):
         return redirect(url_for('user.list'))
 
     return render_template('user_edit.html', user=user)
+
+
+@user_bp.route('/delete', methods=['POST'])
+def delete():
+    user_ids = request.form.getlist('user_ids', type=int)
+    if user_ids:
+        User.delete().where(User.id.in_(user_ids)).execute()
+    return redirect(url_for('user.list'))

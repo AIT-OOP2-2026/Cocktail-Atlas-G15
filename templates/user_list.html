@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <title>データ一覧</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+    <style>
+        .col-check {
+            width: 3em;
+            text-align: center;
+        }
+        .col-edit {
+            width: 5em;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
     <h1>{{ title }}</h1>
@@ -13,23 +23,30 @@
     </ul>
 
     <a href="{{ url_for('user.add') }}">新規ユーザー追加</a>
-    <table>
-        <thead>
-            <tr>
-                <th>&nbsp;</th>
-                <th>名前</th>
-                <th>年齢</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for user in items %}
-            <tr>
-                <td><a href="{{ url_for('user.edit', user_id=user.id) }}">編集</a></td>
-                <td>{{ user.name }}</td>
-                <td>{{ user.age }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+
+    <form method="post" action="{{ url_for('user.delete') }}"
+          onsubmit="return confirm('選択したユーザーを削除しますか？');">
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-check">選択</th>
+                    <th>名前</th>
+                    <th>年齢</th>
+                    <th class="col-edit">&nbsp;</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in items %}
+                <tr>
+                    <td class="col-check"><input type="checkbox" name="user_ids" value="{{ user.id }}"></td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.age }}</td>
+                    <td class="col-edit"><a href="{{ url_for('user.edit', user_id=user.id) }}">編集</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <button type="submit">選択したユーザーを削除</button>
+    </form>
 </body>
 </html>
