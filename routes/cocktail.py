@@ -51,7 +51,13 @@ def edit(cocktail_id):
         values["color"] = values["color"] or "不明"
 
         error = None
-        required_fields = ("name", "base_spirit", "ingredients", "glass", "instructions")
+        required_fields = (
+            "name",
+            "base_spirit",
+            "ingredients",
+            "glass",
+            "instructions",
+        )
 
         if any(not values[field] for field in required_fields):
             error = "カクテル名、ベースのお酒、材料、グラス、作り方を入力してください。"
@@ -86,3 +92,12 @@ def edit(cocktail_id):
         cocktail=cocktail,
         values=values,
     )
+
+
+@cocktail_bp.route("/delete/<int:cocktail_id>", methods=["POST"])
+def delete(cocktail_id):
+    deleted = Cocktail.delete().where(Cocktail.id == cocktail_id).execute()
+    if deleted == 0:
+        abort(404)
+
+    return redirect(url_for("cocktail.list"), code=303)

@@ -18,8 +18,18 @@
             padding: 1rem;
             overflow-wrap: anywhere;
         }
-        .cocktail-card h2 { margin-top: 0; }
-        .cocktail-card a + a { margin-left: 1rem; }
+        .cocktail-card h2 {
+            margin-top: 0;
+        }
+        .cocktail-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+        }
+        .cocktail-actions form {
+            margin: 0;
+        }
     </style>
 </head>
 <body>
@@ -34,8 +44,16 @@
                 <h2>{{ cocktail.name }}</h2>
                 <p>ベースのお酒：{{ cocktail.base_spirit }}</p>
                 <p>味わい：{{ cocktail.taste }}</p>
-                <a href="{{ url_for('cocktail.detail', cocktail_id=cocktail.id) }}">詳細</a>
-                <a href="{{ url_for('cocktail.edit', cocktail_id=cocktail.id) }}">編集</a>
+
+                <div class="cocktail-actions">
+                    <a href="{{ url_for('cocktail.detail', cocktail_id=cocktail.id) }}">詳細</a>
+                    <a href="{{ url_for('cocktail.edit', cocktail_id=cocktail.id) }}">編集</a>
+                    <form method="post"
+                          action="{{ url_for('cocktail.delete', cocktail_id=cocktail.id) }}"
+                          onsubmit="return confirm('このカクテルを削除しますか？');">
+                        <button type="submit" aria-label="{{ cocktail.name }}を削除">削除</button>
+                    </form>
+                </div>
             </article>
             {% else %}
             <p>まだカクテルが登録されていません。</p>
