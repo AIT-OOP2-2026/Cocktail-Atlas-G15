@@ -1,3 +1,28 @@
+{% macro ingredient_row(row) %}
+<div class="ingredient-row">
+    <label>材料名:
+        <input type="text" name="ingredient_name"
+               value="{{ row.name }}" placeholder="例: ジン">
+    </label>
+    <label>数量:
+        <input type="number" name="ingredient_quantity"
+               min="0.01" max="99999.99" step="0.01"
+               value="{{ row.quantity }}"
+               {% if row.unit == "適量" %}readonly{% endif %}>
+    </label>
+    <label>単位:
+        <select name="ingredient_unit">
+            {% for unit in units %}
+            <option value="{{ unit }}" {% if unit == row.unit %}selected{% endif %}>
+                {{ unit }}
+            </option>
+            {% endfor %}
+        </select>
+    </label>
+    <button type="button" data-remove-row>行を削除</button>
+</div>
+{% endmacro %}
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -5,6 +30,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>カクテル編集 | Cocktail Atlas</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+    <style>
+        .legacy-ingredients { white-space: pre-wrap; overflow-wrap: anywhere; }
+    </style>
 </head>
 <body>
     <nav><a href="{{ url_for('cocktail.list') }}">一覧に戻る</a></nav>
@@ -26,20 +54,43 @@
                     <input type="text" name="base_spirit" value="{{ values.base_spirit }}" required>
                 </label>
             </p>
+
+            <fieldset>
+                <legend>材料と分量</legend>
+
+                {% if legacy_ingredients %}
+                <p>以前に登録した材料</p>
+                <p class="legacy-ingredients">{{ legacy_ingredients }}</p>
+                <p>行形式に切り替える場合は、すべての材料を下に入力してください。材料欄を空欄で保存すると、以前の材料文がそのまま表示されます。</p>
+                {% endif %}
+
+                {% set blank = {"name": "", "quantity": "", "unit": "mL"} %}
+                <div id="ingredient-rows">
+                    {% for row in rows %}
+                        {{ ingredient_row(row) }}
+                    {% else %}
+                        {{ ingredient_row(blank) }}
+                    {% endfor %}
+                </div>
+
+                <template id="ingredient-template">
+                    {{ ingredient_row(blank) }}
+                </template>
+
+                <button type="button" id="add-ingredient">＋ 材料を追加</button>
+            </fieldset>
+
             <p>
-                <label>材料と分量<br>
-                    <textarea name="ingredients" rows="4" required>{{ values.ingredients }}</textarea>
-                </label>
-            </p>
-            <p>
-                {% set tastes = ['甘口', '辛口', 'さっぱり', '不明'] %}
+                {% set tastes = ["甘口", "辛口", "さっぱり", "不明"] %}
                 <label>味わい
                     <select name="taste">
                         {% if values.taste and values.taste not in tastes %}
                         <option value="{{ values.taste }}" selected>{{ values.taste }}</option>
                         {% endif %}
                         {% for taste in tastes %}
-                        <option value="{{ taste }}" {% if taste == (values.taste or '不明') %}selected{% endif %}>{{ taste }}</option>
+                        <option value="{{ taste }}" {% if taste == (values.taste or "不明") %}selected{% endif %}>
+                            {{ taste }}
+                        </option>
                         {% endfor %}
                     </select>
                 </label>
@@ -51,14 +102,16 @@
                 </label>
             </p>
             <p>
-                {% set colors = ['赤系統', '黄色系統', '緑系統', '青系統', '紫系統', '無色', 'その他', '不明'] %}
+                {% set colors = ["赤系統", "黄色系統", "緑系統", "青系統", "紫系統", "無色", "その他", "不明"] %}
                 <label>色系統
                     <select name="color">
                         {% if values.color and values.color not in colors %}
                         <option value="{{ values.color }}" selected>{{ values.color }}</option>
                         {% endif %}
                         {% for color in colors %}
-                        <option value="{{ color }}" {% if color == (values.color or '不明') %}selected{% endif %}>{{ color }}</option>
+                        <option value="{{ color }}" {% if color == (values.color or "不明") %}selected{% endif %}>
+                            {{ color }}
+                        </option>
                         {% endfor %}
                     </select>
                 </label>
@@ -73,9 +126,41 @@
                     <textarea name="instructions" rows="5" required>{{ values.instructions }}</textarea>
                 </label>
             </p>
+
             <button type="submit">保存する</button>
             <a href="{{ url_for('cocktail.detail', cocktail_id=cocktail.id) }}">キャンセル</a>
         </form>
     </main>
+
+    <script>
+        const ingredientRows = document.querySelector("#ingredient-rows");
+        const ingredientTemplate = document.querySelector("#ingredient-template");
+
+        function addIngredientRow() {
+            const row = ingredientTemplate.content.firstElementChild.cloneNode(true);
+            ingredientRows.append(row);
+            row.querySelector('[name="ingredient_name"]').focus();
+        }
+
+        document.querySelector("#add-ingredient")
+            .addEventListener("click", addIngredientRow);
+
+        ingredientRows.addEventListener("click", (event) => {
+            const button = event.target.closest("[data-remove-row]");
+            if (!button) return;
+
+            button.closest(".ingredient-row").remove();
+            if (!ingredientRows.children.length) addIngredientRow();
+        });
+
+        ingredientRows.addEventListener("change", (event) => {
+            if (event.target.name !== "ingredient_unit") return;
+
+            const row = event.target.closest(".ingredient-row");
+            const quantity = row.querySelector('[name="ingredient_quantity"]');
+            quantity.readOnly = event.target.value === "適量";
+            if (quantity.readOnly) quantity.value = "";
+        });
+    </script>
 </body>
 </html>

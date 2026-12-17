@@ -1,4 +1,5 @@
-from peewee import Model, CharField, TextField, DecimalField
+from peewee import CharField, DecimalField, ForeignKeyField, Model, TextField
+
 from .db import db
 
 
@@ -11,6 +12,16 @@ class Cocktail(Model):
     color = CharField(default="不明")
     glass = CharField()
     instructions = TextField()
+
+    class Meta:
+        database = db
+
+
+class CocktailIngredient(Model):
+    cocktail = ForeignKeyField(Cocktail, backref="ingredient_rows")
+    name = CharField()
+    quantity = DecimalField(max_digits=7, decimal_places=2, null=True)
+    unit = CharField()
 
     class Meta:
         database = db
