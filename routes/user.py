@@ -4,6 +4,20 @@ from models import User, Cocktail, UserFavococktail
 # Blueprintの作成
 user_bp = Blueprint('user', __name__, url_prefix='/users')
 
+# 登録できる最低年齢
+MIN_AGE = 20
+
+
+def validate_age(age_text):
+    """年齢を検証し、(年齢, エラーメッセージ) を返す"""
+    try:
+        age = int(age_text)
+    except (TypeError, ValueError):
+        return None, '年齢を数値で入力してください。'
+    if age < MIN_AGE:
+        return None, f'{MIN_AGE}歳未満のユーザーは登録できません。'
+    return age, None
+
 
 @user_bp.route('/')
 def list():
@@ -19,11 +33,19 @@ def add():
     
     if request.method == 'POST':
         name = request.form['name']
-        age = request.form['age']
+        age, error = validate_age(request.form.get('age'))
+        if error:
+            return render_template(
+                'user_add.html',
+                error=error,
+                name=name,
+                age=request.form.get('age', ''),
+                min_age=MIN_AGE,
+            ), 400
         User.create(name=name, age=age)
         return redirect(url_for('user.list'))
     
-    return render_template('user_add.html')
+    return render_template('user_add.html', min_age=MIN_AGE)
 
 
 @user_bp.route('/edit/<int:user_id>', methods=['GET', 'POST'])
@@ -33,12 +55,24 @@ def edit(user_id):
         return redirect(url_for('user.list'))
 
     if request.method == 'POST':
+        age, error = validate_age(request.form.get('age'))
+        if error:
+            return render_template(
+                'user_edit.html',
+                user=user,
+                error=error,
+                name=request.form['name'],
+                age=request.form.get('age', ''),
+                min_age=MIN_AGE,
+            ), 400
         user.name = request.form['name']
-        user.age = request.form['age']
+        user.age = age
         user.save()
         return redirect(url_for('user.list'))
 
-    return render_template('user_edit.html', user=user)
+    return render_template(
+        'user_edit.html', user=user, name=user.name, age=user.age, min_age=MIN_AGE
+    )
 
 
 @user_bp.route('/favorite/<int:user_id>')
