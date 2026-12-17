@@ -1,8 +1,14 @@
 from decimal import Decimal, InvalidOperation
+
 from flask import Blueprint, render_template, request, redirect, url_for
 from models import Cocktail
 
-cocktail_add_bp = Blueprint("cocktail_add", __name__, url_prefix="/cocktails")
+
+cocktail_add_bp = Blueprint(
+    "cocktail_add",
+    __name__,
+    url_prefix="/cocktails",
+)
 
 
 def parse_alcohol_percentage(raw_value: str) -> Decimal:
@@ -26,8 +32,12 @@ def add():
         alcohol_percentage = parse_alcohol_percentage(
             request.form.get("alcohol_percentage", "0.0")
         )
+        color = request.form.get("color", "").strip() or "不明"
         glass = request.form.get("glass", "").strip()
-        instructions = request.form.get("instructions", request.form.get("instruction", "")).strip()
+        instructions = request.form.get(
+            "instructions",
+            request.form.get("instruction", ""),
+        ).strip()
 
         Cocktail.create(
             name=name,
@@ -35,6 +45,7 @@ def add():
             ingredients=ingredients,
             taste=taste,
             alcohol_percentage=alcohol_percentage,
+            color=color,
             glass=glass,
             instructions=instructions,
         )
