@@ -27,8 +27,10 @@
 | `ingredients` | TextField | 材料と分量 | `ウォッカ 45ml、ライムジュース 15ml` |
 | `taste` | CharField | 味わい | `さっぱり` |
 | `alcohol_percentage` | DecimalField | 度数の目安（%） | `10.0` |
+| `color` | CharField | 色系統（初期値は `不明`） | `黄色系統` |
 | `glass` | CharField | 使用するグラス | `マグカップ` |
 | `instructions` | TextField | 作り方 | `材料を注ぎ、軽く混ぜる` |
+
 
 ## アピールポイント
 
