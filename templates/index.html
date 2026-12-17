@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cocktail Atlas（カクテル図鑑）</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
 </head>
 <body>
     <main>
@@ -23,6 +24,51 @@
                 <li><a href="{{ url_for('product.list') }}">製品</a></li>
             </ul>
         </details>
+
+        <section
+            class="dashboard-section"
+            aria-label="カクテル集計グラフ"
+            data-stats="{{ (stats or {}) | tojson }}"
+        >
+        <script id="stats-data" type="application/json">{{ (stats or {}) | tojson }}</script>
+            <h2>データ集計ダッシュボード</h2>
+
+            <div class="tab-bar" role="tablist" aria-label="集計項目の切り替え">
+                <button type="button" class="tab-btn" role="tab" aria-selected="true" data-target="panel-base">ベースのお酒（棒）</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="panel-ingredients">材料（棒）</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="panel-taste">味わい（円）</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="panel-alcohol">度数（棒）</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="panel-color">色系統（円）</button>
+            </div>
+
+            <div id="panel-base" class="chart-panel" role="tabpanel">
+                <h3>ベースのお酒（棒グラフ）</h3>
+                <canvas id="baseChart"></canvas>
+            </div>
+
+            <div id="panel-ingredients" class="chart-panel" role="tabpanel" hidden>
+                <h3>材料（棒グラフ）</h3>
+                <canvas id="ingredientChart"></canvas>
+            </div>
+
+            <div id="panel-taste" class="chart-panel" role="tabpanel" hidden>
+                <h3>味わい（円グラフ）</h3>
+                <canvas id="tasteChart"></canvas>
+            </div>
+
+            <div id="panel-alcohol" class="chart-panel" role="tabpanel" hidden>
+                <h3>度数（棒グラフ：0〜10は0.5刻み、10〜30は5刻み、30以上は10刻み）</h3>
+                <canvas id="alcoholChart"></canvas>
+            </div>
+
+            <div id="panel-color" class="chart-panel" role="tabpanel" hidden>
+                <h3>色系統（円グラフ）</h3>
+                <canvas id="colorChart"></canvas>
+            </div>
+        </section>
     </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='dashboard-charts.js') }}" defer></script>
 </body>
 </html>
