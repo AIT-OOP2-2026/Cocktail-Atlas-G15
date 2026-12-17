@@ -4,8 +4,9 @@ from models import User, Cocktail, UserFavococktail
 # Blueprintの作成
 user_bp = Blueprint('user', __name__, url_prefix='/users')
 
-# 登録できる最低年齢
+# 登録できる年齢の範囲
 MIN_AGE = 20
+MAX_AGE = 200
 
 
 def validate_age(age_text):
@@ -16,6 +17,8 @@ def validate_age(age_text):
         return None, '年齢を数値で入力してください。'
     if age < MIN_AGE:
         return None, f'{MIN_AGE}歳未満のユーザーは登録できません。'
+    if age > MAX_AGE:
+        return None, f'年齢は{MAX_AGE}歳以下で入力してください。'
     return age, None
 
 
@@ -41,11 +44,12 @@ def add():
                 name=name,
                 age=request.form.get('age', ''),
                 min_age=MIN_AGE,
+                max_age=MAX_AGE,
             ), 400
         User.create(name=name, age=age)
         return redirect(url_for('user.list'))
     
-    return render_template('user_add.html', min_age=MIN_AGE)
+    return render_template('user_add.html', min_age=MIN_AGE, max_age=MAX_AGE)
 
 
 @user_bp.route('/edit/<int:user_id>', methods=['GET', 'POST'])
@@ -64,6 +68,7 @@ def edit(user_id):
                 name=request.form['name'],
                 age=request.form.get('age', ''),
                 min_age=MIN_AGE,
+                max_age=MAX_AGE,
             ), 400
         user.name = request.form['name']
         user.age = age
@@ -71,7 +76,12 @@ def edit(user_id):
         return redirect(url_for('user.list'))
 
     return render_template(
-        'user_edit.html', user=user, name=user.name, age=user.age, min_age=MIN_AGE
+        'user_edit.html',
+        user=user,
+        name=user.name,
+        age=user.age,
+        min_age=MIN_AGE,
+        max_age=MAX_AGE,
     )
 
 
