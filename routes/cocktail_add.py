@@ -1,14 +1,11 @@
 from decimal import Decimal, InvalidOperation
 
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, redirect, render_template, request, url_for
+
 from models import Cocktail
 
 
-cocktail_add_bp = Blueprint(
-    "cocktail_add",
-    __name__,
-    url_prefix="/cocktails",
-)
+cocktail_add_bp = Blueprint("cocktail_add", __name__, url_prefix="/cocktails")
 
 
 def parse_alcohol_percentage(raw_value: str) -> Decimal:
@@ -49,6 +46,6 @@ def add():
             glass=glass,
             instructions=instructions,
         )
-        return redirect(url_for("cocktail_add.add"))
+        return redirect(url_for("cocktail.list"))
 
     return render_template("cocktail_add.html", title="新規カクテルの追加")
