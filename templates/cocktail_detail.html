@@ -32,7 +32,20 @@
             <dd>{{ cocktail.glass }}</dd>
 
             <dt>材料と分量</dt>
+            {% if ingredients %}
+            <dd>
+                <ul>
+                    {% for row in ingredients %}
+                    <li>
+                        {{ row.name }}：
+                        {% if row.quantity is not none %}{{ row.quantity }} {% endif %}{{ row.unit }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </dd>
+            {% else %}
             <dd class="multiline">{{ cocktail.ingredients }}</dd>
+            {% endif %}
 
             <dt>作り方</dt>
             <dd class="multiline">{{ cocktail.instructions }}</dd>
