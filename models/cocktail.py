@@ -8,6 +8,7 @@ class Cocktail(Model):
     ingredients = TextField()
     taste = CharField()
     alcohol_percentage = DecimalField(max_digits=4, decimal_places=1)
+    color = CharField(default="不明")
     glass = CharField()
     instructions = TextField()
 
