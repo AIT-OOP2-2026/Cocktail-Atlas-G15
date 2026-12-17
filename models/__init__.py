@@ -1,6 +1,5 @@
 from .db import db
 from .user import User
-from .product import Product
 from .order import Order
 from .cocktail import Cocktail, CocktailIngredient
 from .user_favococktail import UserFavococktail
@@ -8,7 +7,6 @@ from .user_favococktail import UserFavococktail
 
 MODELS = [
     User,
-    Product,
     Order,
     Cocktail,
     CocktailIngredient,
