@@ -2,7 +2,7 @@ from .db import db
 from .user import User
 from .product import Product
 from .order import Order
-from .cocktail import Cocktail
+from .cocktail import Cocktail, CocktailIngredient
 
 
 MODELS = [
@@ -10,6 +10,7 @@ MODELS = [
     Product,
     Order,
     Cocktail,
+    CocktailIngredient,
 ]
 
 
