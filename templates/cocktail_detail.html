@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ cocktail.name }} | Cocktail Atlas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+    <style>
+        .multiline { white-space: pre-wrap; overflow-wrap: anywhere; }
+    </style>
+</head>
+<body>
+    <nav><a href="{{ url_for('cocktail.list') }}">一覧に戻る</a></nav>
+    <main>
+        <h1>{{ cocktail.name }}</h1>
+        <p><a href="{{ url_for('cocktail.edit', cocktail_id=cocktail.id) }}">編集する</a></p>
+
+        <dl>
+            <dt>ベースのお酒</dt>
+            <dd>{{ cocktail.base_spirit }}</dd>
+
+            <dt>味わい</dt>
+            <dd>{{ cocktail.taste }}</dd>
+
+            <dt>度数の目安</dt>
+            <dd>{{ cocktail.alcohol_percentage }}%</dd>
+
+            <dt>色系統</dt>
+            <dd>{{ cocktail.color }}</dd>
+
+            <dt>グラス</dt>
+            <dd>{{ cocktail.glass }}</dd>
+
+            <dt>材料と分量</dt>
+            <dd class="multiline">{{ cocktail.ingredients }}</dd>
+
+            <dt>作り方</dt>
+            <dd class="multiline">{{ cocktail.instructions }}</dd>
+        </dl>
+    </main>
+</body>
+</html>
