@@ -3,6 +3,7 @@ from .user import User
 from .product import Product
 from .order import Order
 from .cocktail import Cocktail
+from .user_favococktail import UserFavococktail
 
 
 MODELS = [
@@ -10,6 +11,7 @@ MODELS = [
     Product,
     Order,
     Cocktail,
+    UserFavococktail,
 ]
 
 

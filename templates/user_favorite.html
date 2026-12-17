@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>お気に入りカクテル一覧 | Cocktail Atlas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+    <style>
+        .cocktail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .cocktail-card {
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-wrap: anywhere;
+        }
+        .cocktail-card h2 { margin-top: 0; }
+        .cocktail-card a + a { margin-left: 1rem; }
+        .favorite-add { margin-top: 1rem; }
+        .favorite-remove { display: inline; margin-left: 1rem; }
+    </style>
+</head>
+<body>
+    <nav><a href="{{ url_for('index') }}">トップページ</a></nav>
+    <main>
+        <h1>{{ title }}</h1>
+        <a href="{{ url_for('user.list') }}">ユーザー一覧に戻る</a>
+
+        <form class="favorite-add" method="post"
+              action="{{ url_for('user.favorite_add', user_id=user.id) }}">
+            {% set options = candidates | list %}
+            {% if options %}
+            <label for="cocktail_id">お気に入りに登録：</label>
+            <select id="cocktail_id" name="cocktail_id" required>
+                {% for cocktail in options %}
+                <option value="{{ cocktail.id }}">{{ cocktail.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">登録</button>
+            {% else %}
+            <p>登録できるカクテルはありません。</p>
+            {% endif %}
+        </form>
+
+        <div class="cocktail-grid">
+            {% for cocktail in cocktails %}
+            <article class="cocktail-card">
+                <h2>{{ cocktail.name }}</h2>
+                <p>ベースのお酒：{{ cocktail.base_spirit }}</p>
+                <p>味わい：{{ cocktail.taste }}</p>
+                <a href="{{ url_for('cocktail.detail', cocktail_id=cocktail.id) }}">詳細</a>
+                <form class="favorite-remove" method="post"
+                      action="{{ url_for('user.favorite_remove', user_id=user.id, cocktail_id=cocktail.id) }}">
+                    <button type="submit">お気に入り解除</button>
+                </form>
+            </article>
+            {% else %}
+            <p>まだお気に入りのカクテルが登録されていません。</p>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

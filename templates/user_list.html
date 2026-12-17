@@ -9,7 +9,8 @@
             width: 3em;
             text-align: center;
         }
-        .col-edit {
+        .col-edit,
+        .col-favorite {
             width: 5em;
             text-align: center;
         }
@@ -32,6 +33,7 @@
                     <th class="col-check">選択</th>
                     <th>名前</th>
                     <th>年齢</th>
+                    <th class="col-favorite">&nbsp;</th>
                     <th class="col-edit">&nbsp;</th>
                 </tr>
             </thead>
@@ -41,6 +43,7 @@
                     <td class="col-check"><input type="checkbox" name="user_ids" value="{{ user.id }}"></td>
                     <td>{{ user.name }}</td>
                     <td>{{ user.age }}</td>
+                    <td class="col-favorite"><a href="{{ url_for('user.favorite', user_id=user.id) }}">お気に入り</a></td>
                     <td class="col-edit"><a href="{{ url_for('user.edit', user_id=user.id) }}">編集</a></td>
                 </tr>
                 {% endfor %}
