@@ -11,18 +11,12 @@
         <h1>Cocktail Atlas（カクテル図鑑）</h1>
         <nav aria-label="カクテル図鑑">
             <ul>
-                <li><a href="{{ url_for('cocktail.list') }}">カクテル一覧</a></li>
+                <li><a href="{{ url_for('user.list') }}">ユーザー（顧客）</a></li>
                 <li><a href="{{ url_for('cocktail_add.add') }}">カクテルの新規登録</a></li>
+                <li><a href="{{ url_for('cocktail.list') }}">カクテル一覧</a></li>
             </ul>
         </nav>
-
-        <details>
-            <summary>サンプル機能</summary>
-            <ul>
-                <li><a href="{{ url_for('user.list') }}">ユーザー（顧客）</a></li>
-                <li><a href="{{ url_for('product.list') }}">製品</a></li>
-            </ul>
-        </details>
+         
     </main>
 </body>
 </html>
